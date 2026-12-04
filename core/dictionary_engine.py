@@ -94,8 +94,7 @@ def dictionary_attack(
     try:
 
         if use_parallel:
-            from hashcat_parallel import HashcatParallelEngine
-
+            from core.hashcat_parallel import HashcatParallelEngine
             engine = HashcatParallelEngine(
                 algorithm=algorithm,
                 processes=processes

@@ -1,5 +1,4 @@
-from dictionary_engine import calculate_hash
-
+from core.dictionary_engine import calculate_hash
 
 def calc_hash(password: bytes, salt: dict) -> str:
     """
