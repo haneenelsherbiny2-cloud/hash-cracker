@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Dashboard · Hash Cracker{% endblock %}
+{% block content %}
+<section class="hero"><h1>Offline Hash Test</h1><p>Evaluate a supplied hash using a locally connected educational engine.</p></section>
+{% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+<form class="panel form-grid" method="post" action="{{ url_for('create_test') }}" id="test-form">
+  <label class="wide">Target hash<textarea name="target_hash" rows="2" required placeholder="Paste a hash you are authorized to test">{{ form.get('target_hash', '') if form else '' }}</textarea><small>Only supplied offline hashes are accepted. Input is not stored in history.</small></label>
+  <label>Algorithm<select name="algorithm" required><option value="">Select algorithm</option>{% for item in ['MD5','NTLM','SHA-1','SHA-256','SHA-512'] %}<option {% if form and form.get('algorithm') == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+  <label>Attack method<select name="attack_method" id="attack-method" required><option value="">Select method</option><option value="dictionary">Dictionary Attack</option><option value="brute_force">Brute Force Attack</option></select></label>
+  <div class="wide setting-group" data-method="dictionary"><label>Wordlist<select name="wordlist"><option value="">Select a file in data/wordlists</option>{% for filename in wordlists %}<option value="{{ filename }}">{{ filename }}</option>{% endfor %}</select></label><small>For safety, the app only reads wordlists from its own data/wordlists folder.</small></div>
+  <div class="wide setting-group" data-method="brute_force"><div class="form-grid inner-grid"><label>Character set<select name="charset"><option value="lowercase">Lowercase letters</option><option value="digits">Digits</option><option value="lowercase_digits">Lowercase letters + digits</option></select></label><label>Minimum length<input type="number" name="min_length" value="1" min="1" max="6"></label><label>Maximum length<input type="number" name="max_length" value="3" min="1" max="6"></label></div><small>Maximum supported length is capped at 6 for a responsive classroom demo.</small></div>
+  <div class="wide actions"><button class="button primary" type="submit">Start Test</button><button class="button secondary" type="reset">Clear form</button></div>
+</form>
+<p class="notice">Engine status: integration pending until teammate engines are connected. The interface will report this clearly.</p>
+{% endblock %}

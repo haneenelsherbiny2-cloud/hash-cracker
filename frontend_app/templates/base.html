@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Hash Cracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span> Hash Cracker</a>
+  <nav aria-label="Main navigation"><a href="{{ url_for('index') }}">Dashboard</a><a href="{{ url_for('history') }}">History</a><a href="{{ url_for('about') }}">About</a></nav>
+</header>
+<main class="container">{% block content %}{% endblock %}</main>
+<footer>For authorized offline educational testing only · No external services are contacted</footer>
+</body></html>
